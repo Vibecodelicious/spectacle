@@ -33,6 +33,7 @@ ShortcutActions::ShortcutActions()
     // RecordScreen
     // RecordWindow
     // RecordRegion
+    // RecordVirtualDesktop
     // _launch
     {
         QAction *action = new QAction(i18nc("@action global shortcut", "Launch Spectacle"), &mActions);
@@ -87,6 +88,12 @@ ShortcutActions::ShortcutActions()
     {
         QAction *action = new QAction(i18nc("@action global shortcut", "Start/Stop Region Recording"), &mActions);
         action->setObjectName(u"RecordRegion"_s);
+        action->setProperty("isConfigurationAction", true);
+        mActions.addAction(action->objectName(), action);
+    }
+    {
+        QAction *action = new QAction(i18nc("@action global shortcut", "Start/Stop Virtual Desktop Recording"), &mActions);
+        action->setObjectName(u"RecordVirtualDesktop"_s);
         action->setProperty("isConfigurationAction", true);
         mActions.addAction(action->objectName(), action);
     }
@@ -153,7 +160,12 @@ QAction *ShortcutActions::recordRegionAction() const
     return mActions.action(8);
 }
 
-QAction *ShortcutActions::openWithoutScreenshotAction() const
+QAction *ShortcutActions::recordVirtualDesktopAction() const
 {
     return mActions.action(9);
+}
+
+QAction *ShortcutActions::openWithoutScreenshotAction() const
+{
+    return mActions.action(10);
 }

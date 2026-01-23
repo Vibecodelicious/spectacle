@@ -35,6 +35,7 @@ target_sources(spectacle PRIVATE
     Gui/RecordingModeMenu.cpp
     Gui/ScreenshotModeMenu.cpp
     Gui/Selection.cpp
+    Gui/VirtualDesktopPicker.cpp
     Gui/SelectionEditor.cpp
     Gui/SettingsDialog/GeneralOptionsPage.cpp
     Gui/SettingsDialog/ImageSaveOptionsPage.cpp

@@ -6,6 +6,7 @@
 #include "RecordingModeModel.h"
 #include "SpectacleCore.h"
 #include "ShortcutActions.h"
+#include "VirtualDesktopPicker.h"
 #include <KGlobalAccel>
 
 using namespace Qt::StringLiterals;
@@ -40,14 +41,22 @@ RecordingModeMenu::RecordingModeMenu(QWidget *parent)
             case VideoPlatform::Window:
                 globalAction = ShortcutActions::self()->recordWindowAction();
                 break;
+            case VideoPlatform::VirtualDesktop:
+                globalAction = ShortcutActions::self()->recordVirtualDesktopAction();
+                break;
             default:
                 break;
             }
             action->setShortcuts(globalShortcuts(globalAction));
-            auto onTriggered = [mode] {
-                SpectacleCore::instance()->startRecording(mode);
-            };
-            connect(action, &QAction::triggered, action, onTriggered);
+            if (mode == VideoPlatform::VirtualDesktop) {
+                // For VirtualDesktop mode, show the picker menu to select which desktop
+                action->setMenu(VirtualDesktopPicker::instance());
+            } else {
+                auto onTriggered = [mode] {
+                    SpectacleCore::instance()->startRecording(mode);
+                };
+                connect(action, &QAction::triggered, action, onTriggered);
+            }
         }
     };
     addModes();

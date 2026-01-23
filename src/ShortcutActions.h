@@ -27,6 +27,7 @@ public:
     QAction *recordScreenAction() const;
     QAction *recordWindowAction() const;
     QAction *recordRegionAction() const;
+    QAction *recordVirtualDesktopAction() const;
     QAction *openWithoutScreenshotAction() const;
 
 private:
