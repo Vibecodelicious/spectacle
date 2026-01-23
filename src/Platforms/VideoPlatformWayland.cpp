@@ -41,6 +41,7 @@ static const auto widthKey = u"width"_s;
 static const auto heightKey = u"height"_s;
 static const auto captionKey = u"caption"_s;
 static const auto desktopFileKey = u"desktopFile"_s;
+static const auto virtualDesktopIdKey = u"virtualDesktopId"_s;
 
 static constexpr inline int frameBytes(const QSize &frameSize)
 {
@@ -239,6 +240,36 @@ void VideoPlatformWayland::startRecording(const QUrl &fileUrl, RecordingMode rec
         stream = m_screencasting->createRegionStream({x, y, w, h}, scaling, mode);
         break;
     }
+    case VirtualDesktop: {
+        auto desktopId = options.value(virtualDesktopIdKey).toString();
+        if (desktopId.isEmpty()) {
+            // Query the current virtual desktop from KWin via DBus
+            QDBusMessage message = QDBusMessage::createMethodCall(u"org.kde.KWin"_s,
+                                                                  u"/VirtualDesktopManager"_s,
+                                                                  u"org.freedesktop.DBus.Properties"_s,
+                                                                  u"Get"_s);
+            message.setArguments({u"org.kde.KWin.VirtualDesktopManager"_s, u"current"_s});
+            QDBusReply<QVariant> reply = QDBusConnection::sessionBus().call(message);
+            if (reply.isValid()) {
+                desktopId = reply.value().toString();
+            }
+            if (desktopId.isEmpty()) {
+                Q_EMIT recordingFailed(i18nc("@info:shell", "Failed to get current virtual desktop"));
+                return;
+            }
+        }
+        // Use the combined size of all screens for frame buffer estimation
+        QRect combinedGeometry;
+        const auto screens = qGuiApp->screens();
+        qreal maxDpr = 1;
+        for (auto screen : screens) {
+            combinedGeometry = combinedGeometry.united(screen->geometry());
+            maxDpr = std::max(maxDpr, screen->devicePixelRatio());
+        }
+        m_frameBytes = frameBytes(combinedGeometry.size() * maxDpr);
+        stream = m_screencasting->createVirtualDesktopStream(desktopId, mode);
+        break;
+    }
     default: break; // This shouldn't happen
     }
     m_recorder->setMaxPendingFrames(availableFrames(m_frameBytes));
@@ -266,6 +297,8 @@ void VideoPlatformWayland::startRecording(const QUrl &fileUrl, RecordingMode rec
             Q_EMIT recordingFailed(i18nc("@info", "The stream closed because the target window changed in a way that disrupted the recording."));
         } else if (recordingMode == Region) {
             Q_EMIT recordingFailed(i18nc("@info", "The stream closed because a screen containing the target region changed in a way that disrupted the recording."));
+        } else if (recordingMode == VirtualDesktop) {
+            Q_EMIT recordingFailed(i18nc("@info", "The stream closed because the target virtual desktop changed in a way that disrupted the recording."));
         }
     });
 

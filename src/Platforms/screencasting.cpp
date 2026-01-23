@@ -132,6 +132,13 @@ ScreencastingStream *Screencasting::createVirtualMonitorStream(const QString &na
     return stream;
 }
 
+ScreencastingStream *Screencasting::createVirtualDesktopStream(const QString &desktopId, CursorMode mode)
+{
+    auto stream = new ScreencastingStream(this);
+    stream->d->init(d->stream_virtual_desktop(desktopId, mode));
+    return stream;
+}
+
 bool Screencasting::isAvailable() const
 {
     return d->isInitialized();

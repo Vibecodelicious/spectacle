@@ -56,6 +56,7 @@ public:
     ScreencastingStream *createRegionStream(const QRect &region, qreal scaling, CursorMode mode);
     ScreencastingStream *createWindowStream(const QString &uuid, CursorMode mode);
     ScreencastingStream *createVirtualMonitorStream(const QString &name, const QSize &size, qreal scale, CursorMode mode);
+    ScreencastingStream *createVirtualDesktopStream(const QString &desktopId, CursorMode mode);
 
     void destroy();
 
