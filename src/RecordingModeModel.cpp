@@ -92,6 +92,9 @@ void RecordingModeModel::setRecordingModes(VideoPlatform::RecordingModes modes)
     if (modes & VideoPlatform::Window) {
         m_data.append({VideoPlatform::Window, recordingModeLabel(VideoPlatform::Window)});
     }
+    if (modes & VideoPlatform::VirtualDesktop) {
+        m_data.append({VideoPlatform::VirtualDesktop, recordingModeLabel(VideoPlatform::VirtualDesktop)});
+    }
     Q_EMIT recordingModesChanged();
     if (count != m_data.size()) {
         Q_EMIT countChanged();
@@ -107,6 +110,8 @@ QString RecordingModeModel::recordingModeLabel(VideoPlatform::RecordingMode mode
         return i18nc("@item recording mode", "Window");
     case VideoPlatform::RecordingMode::Screen:
         return i18nc("@item recording mode", "Full Screen");
+    case VideoPlatform::RecordingMode::VirtualDesktop:
+        return i18nc("@item recording mode", "Virtual Desktop");
     case VideoPlatform::RecordingMode::NoRecordingModes:
         break;
     }

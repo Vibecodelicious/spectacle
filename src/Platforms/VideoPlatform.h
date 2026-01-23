@@ -34,10 +34,11 @@ public:
     ~VideoPlatform() override = default;
 
     enum RecordingMode : char {
-        NoRecordingModes = 0b000,
-        Screen =           0b001, //< records a specific output, provided its QScreen::name()
-        Window =           0b010, //< records a specific window, provided its uuid
-        Region =           0b100, //< records the provided region rectangle
+        NoRecordingModes =  0b0000,
+        Screen =            0b0001, //< records a specific output, provided its QScreen::name()
+        Window =            0b0010, //< records a specific window, provided its uuid
+        Region =            0b0100, //< records the provided region rectangle
+        VirtualDesktop =    0b1000, //< records a specific virtual desktop, allowing multitasking on other desktops
     };
     Q_FLAG(RecordingMode)
     Q_DECLARE_FLAGS(RecordingModes, RecordingMode)

@@ -131,7 +131,7 @@ void VideoPlatformWayland::initialize()
 VideoPlatform::RecordingModes VideoPlatformWayland::supportedRecordingModes() const
 {
     if (m_screencasting->isAvailable() && m_recorder)
-        return Screen | Window | Region;
+        return Screen | Window | Region | VirtualDesktop;
     else
         return {};
 }
