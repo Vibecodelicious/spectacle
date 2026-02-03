@@ -69,7 +69,7 @@ class ScreencastingPrivate : public QWaylandClientExtensionTemplate<Screencastin
 {
 public:
     ScreencastingPrivate(Screencasting *q)
-        : QWaylandClientExtensionTemplate<ScreencastingPrivate>(5)
+        : QWaylandClientExtensionTemplate<ScreencastingPrivate>(6)
         , q(q)
     {
         initialize();
@@ -134,6 +134,7 @@ ScreencastingStream *Screencasting::createVirtualMonitorStream(const QString &na
 
 ScreencastingStream *Screencasting::createVirtualDesktopStream(const QString &desktopId, CursorMode mode)
 {
+    Q_ASSERT(d->QWaylandClientExtension::version() >= ZKDE_SCREENCAST_UNSTABLE_V1_STREAM_VIRTUAL_DESKTOP_SINCE_VERSION);
     auto stream = new ScreencastingStream(this);
     stream->d->init(d->stream_virtual_desktop(desktopId, mode));
     return stream;
