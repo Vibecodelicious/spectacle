@@ -298,7 +298,7 @@ void VideoPlatformWayland::startRecording(const QUrl &fileUrl, RecordingMode rec
         } else if (recordingMode == Region) {
             Q_EMIT recordingFailed(i18nc("@info", "The stream closed because a screen containing the target region changed in a way that disrupted the recording."));
         } else if (recordingMode == VirtualDesktop) {
-            Q_EMIT recordingFailed(i18nc("@info", "The stream closed because the target virtual desktop changed in a way that disrupted the recording."));
+            Q_EMIT recordingFailed(i18nc("@info", "The stream closed because the target virtual desktop was removed."));
         }
     });
 
