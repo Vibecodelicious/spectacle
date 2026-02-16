@@ -159,7 +159,7 @@ void VirtualDesktopPicker::populateMenu(const QVariantList &desktops,
 
     // Connect the action to start recording this desktop
     connect(action, &QAction::triggered, this,
-            [this, id, name] { startRecordingDesktop(id, name); });
+            [this, id] { startRecordingDesktop(id); });
   }
 }
 
