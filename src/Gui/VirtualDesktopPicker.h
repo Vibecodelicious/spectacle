@@ -45,11 +45,6 @@ public:
 
 Q_SIGNALS:
   /**
-   * Emitted when the list of virtual desktops has been updated.
-   */
-  void desktopsRefreshed();
-
-  /**
    * Emitted when there was an error fetching desktops.
    */
   void errorOccurred(const QString &message);

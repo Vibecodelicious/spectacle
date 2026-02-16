@@ -165,8 +165,6 @@ void VirtualDesktopPicker::populateMenu(const QVariantList &desktops,
     connect(action, &QAction::triggered, this,
             [this, id, name] { startRecordingDesktop(id, name); });
   }
-
-  Q_EMIT desktopsRefreshed();
 }
 
 #include "moc_VirtualDesktopPicker.cpp"
