@@ -244,20 +244,9 @@ void VideoPlatformWayland::startRecording(const QUrl &fileUrl, RecordingMode rec
     case VirtualDesktop: {
         auto desktopId = options.value(virtualDesktopIdKey).toString();
         if (desktopId.isEmpty()) {
-            // Query the current virtual desktop from KWin via DBus
-            QDBusMessage message = QDBusMessage::createMethodCall(u"org.kde.KWin"_s,
-                                                                  u"/VirtualDesktopManager"_s,
-                                                                  u"org.freedesktop.DBus.Properties"_s,
-                                                                  u"Get"_s);
-            message.setArguments({u"org.kde.KWin.VirtualDesktopManager"_s, u"current"_s});
-            QDBusReply<QVariant> reply = QDBusConnection::sessionBus().call(message);
-            if (reply.isValid()) {
-                desktopId = reply.value().toString();
-            }
-            if (desktopId.isEmpty()) {
-                Q_EMIT recordingFailed(i18nc("@info:shell", "Failed to get current virtual desktop"));
-                return;
-            }
+            qWarning() << "VirtualDesktop recording requested but no desktop ID provided";
+            Q_EMIT recordingFailed();
+            return;
         }
         // Use the combined size of all screens for frame buffer estimation
         QRect combinedGeometry;
