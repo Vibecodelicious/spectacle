@@ -38,10 +38,7 @@ VirtualDesktopPicker *VirtualDesktopPicker::instance() {
   return s_instance;
 }
 
-void VirtualDesktopPicker::startRecordingDesktop(const QString &desktopId,
-                                                 const QString &desktopName) {
-  Q_UNUSED(desktopName)
-
+void VirtualDesktopPicker::startRecordingDesktop(const QString &desktopId) {
   QVariantMap options;
   options[virtualDesktopIdKey] = desktopId;
 
@@ -86,7 +83,6 @@ void VirtualDesktopPicker::onDesktopsReceived(
     auto errorAction =
         addAction(i18nc("@action:inmenu", "Failed to load desktops"));
     errorAction->setEnabled(false);
-    Q_EMIT errorOccurred(reply.error().message());
     return;
   }
 

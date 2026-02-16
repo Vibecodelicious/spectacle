@@ -33,10 +33,8 @@ public:
   /**
    * Start recording the specified virtual desktop.
    * @param desktopId The KWin desktop ID
-   * @param desktopName The display name of the desktop (for UI feedback)
    */
-  Q_INVOKABLE void startRecordingDesktop(const QString &desktopId,
-                                         const QString &desktopName);
+  Q_INVOKABLE void startRecordingDesktop(const QString &desktopId);
 
   /**
    * Refresh the list of available virtual desktops from KWin.
@@ -44,10 +42,6 @@ public:
   Q_INVOKABLE void refreshDesktops();
 
 Q_SIGNALS:
-  /**
-   * Emitted when there was an error fetching desktops.
-   */
-  void errorOccurred(const QString &message);
 
 private:
   explicit VirtualDesktopPicker(QWidget *parent = nullptr);
