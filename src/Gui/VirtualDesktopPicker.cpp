@@ -21,7 +21,8 @@ using namespace Qt::StringLiterals;
 static QPointer<VirtualDesktopPicker> s_instance = nullptr;
 
 // Key used in VideoPlatformWayland options
-static const auto virtualDesktopIdKey = u"virtualDesktopId"_s;
+// Also defined in VideoPlatformWayland.cpp — keep in sync
+static const auto virtualDesktopIdKey = QStringLiteral("virtualDesktopId");
 
 VirtualDesktopPicker::VirtualDesktopPicker(QWidget *parent)
     : SpectacleMenu(i18nc("@title:menu", "Select Virtual Desktop"), parent) {

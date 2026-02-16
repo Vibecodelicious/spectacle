@@ -41,7 +41,8 @@ static const auto widthKey = u"width"_s;
 static const auto heightKey = u"height"_s;
 static const auto captionKey = u"caption"_s;
 static const auto desktopFileKey = u"desktopFile"_s;
-static const auto virtualDesktopIdKey = u"virtualDesktopId"_s;
+// Also defined in VirtualDesktopPicker.cpp — keep in sync
+static const auto virtualDesktopIdKey = QStringLiteral("virtualDesktopId");
 
 static constexpr inline int frameBytes(const QSize &frameSize)
 {
