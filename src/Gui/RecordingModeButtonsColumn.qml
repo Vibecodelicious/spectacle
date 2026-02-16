@@ -22,10 +22,10 @@ ColumnLayout {
             bottomPadding: Kirigami.Units.mediumSpacing
             text: model.display
             // For VirtualDesktop mode, show a submenu indicator
-            icon.name: model.recordingMode === 8 ? "go-next-symbolic" : "" // 8 = VirtualDesktop (0b1000)
-            LayoutMirroring.enabled: model.recordingMode === 8
+            icon.name: model.recordingMode === VideoPlatform.VirtualDesktop ? "go-next-symbolic" : ""
+            LayoutMirroring.enabled: model.recordingMode === VideoPlatform.VirtualDesktop
             onClicked: {
-                if (model.recordingMode === 8) { // VirtualDesktop mode
+                if (model.recordingMode === VideoPlatform.VirtualDesktop) { // VirtualDesktop mode
                     VirtualDesktopPicker.popup(button)
                 } else {
                     SpectacleCore.startRecording(model.recordingMode, Settings.videoIncludePointer)
